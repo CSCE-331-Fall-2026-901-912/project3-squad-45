@@ -30,20 +30,31 @@ test('sanitizeMessages drops a leading assistant message', () => {
   assert.deepEqual(messages, [{ role: 'user', content: 'Hi' }]);
 });
 
+// Builds a chat completions response in the shape the assistant API returns.
+const completion = (content, ...toolArguments) => ({
+  choices: [{ message: {
+    content,
+    tool_calls: toolArguments.map((args) => ({ type: 'function', function: { name: 'suggest_drinks', arguments: args } })),
+  } }],
+});
+
 test('extractReply returns text and only real menu suggestions', () => {
-  const response = { content: [
-    { type: 'text', text: 'Try these!' },
-    { type: 'tool_use', name: 'suggest_drinks', input: { productIds: [2, 999, 2, 1] } },
-  ] };
+  const response = completion('Try these!', JSON.stringify({ productIds: [2, 999, 2, 1] }));
   const { reply, suggestions } = extractReply(response, MENU);
   assert.equal(reply, 'Try these!');
   assert.deepEqual(suggestions.map((item) => item.productId), [2, 1]);
 });
 
 test('extractReply falls back to a friendly line when the model sends no text', () => {
-  const noText = extractReply({ content: [{ type: 'tool_use', name: 'suggest_drinks', input: { productIds: [1] } }] }, MENU);
+  const noText = extractReply(completion(null, JSON.stringify({ productIds: [1] })), MENU);
   assert.match(noText.reply, /drinks you might like/);
-  assert.match(extractReply({ content: [] }, MENU).reply, /Sorry/);
+  assert.match(extractReply({ choices: [] }, MENU).reply, /Sorry/);
+});
+
+test('extractReply strips think blocks and ignores malformed tool arguments', () => {
+  const { reply, suggestions } = extractReply(completion('<think>hmm\nok</think> Enjoy!', '{not json'), MENU);
+  assert.equal(reply, 'Enjoy!');
+  assert.deepEqual(suggestions, []);
 });
 
 test('rateLimit blocks after max requests and resets after the window', () => {
