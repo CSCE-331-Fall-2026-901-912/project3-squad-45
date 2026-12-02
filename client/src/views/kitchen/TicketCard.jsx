@@ -22,7 +22,7 @@ export default function TicketCard({ ticket, sugarLevels, onComplete }) {
           <li key={index} className="ticket-card__item">
             <div className="ticket-card__item-name">{item.quantity} × {item.name}</div>
             <div className="ticket-card__mods">
-              {[...item.toppings, `Ice: ${item.iceLevel}`, `Sugar: ${sugarLabel(item.sugarLevel)}`].join(' · ')}
+              {[item.size, item.temperature, ...item.toppings, `Ice: ${item.iceLevel}`, `Sugar: ${sugarLabel(item.sugarLevel)}`].join(' · ')}
             </div>
           </li>
         ))}

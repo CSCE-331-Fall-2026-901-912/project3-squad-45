@@ -90,6 +90,10 @@ export default {
   // Customize and cart
   Toppings: '토핑',
   Ice: '얼음',
+  Size: '사이즈',
+  Temperature: '온도',
+  Cold: '차갑게',
+  Hot: '따뜻하게',
   Sweetness: '당도',
   None: '없음',
   Less: '적게',

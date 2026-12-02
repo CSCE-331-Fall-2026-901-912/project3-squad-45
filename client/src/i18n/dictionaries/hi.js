@@ -90,6 +90,10 @@ export default {
   // Customize and cart
   Toppings: 'टॉपिंग',
   Ice: 'बर्फ़',
+  Size: 'आकार',
+  Temperature: 'तापमान',
+  Cold: 'ठंडा',
+  Hot: 'गरम',
   Sweetness: 'मिठास',
   None: 'कोई नहीं',
   Less: 'कम',

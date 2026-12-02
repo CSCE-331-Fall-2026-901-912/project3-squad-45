@@ -13,7 +13,7 @@ export default function OrderTicket({ cart, sugarLevels, submitting, notice, err
           <li key={line.lineId} className="ticket__line">
             <span>{line.quantity} × {line.name}</span>
             <span className="ticket__detail">
-              {[...line.toppings, `Ice: ${line.iceLevel}`, `Sugar: ${sugarLabel(line.sugarLevel, sugarLevels)}`].join(' · ')}
+              {[line.size, line.temperature, ...line.toppings, `Ice: ${line.iceLevel}`, `Sugar: ${sugarLabel(line.sugarLevel, sugarLevels)}`].join(' · ')}
               {' · '}{formatMoney(line.unitPrice * line.quantity)}
             </span>
             <button type="button" className="ticket__remove" aria-label={`Remove ${line.name}`}

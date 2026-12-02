@@ -90,6 +90,10 @@ export default {
   // Customize and cart
   Toppings: '小料',
   Ice: '冰量',
+  Size: '尺寸',
+  Temperature: '温度',
+  Cold: '冷',
+  Hot: '热',
   Sweetness: '甜度',
   None: '无',
   Less: '少',

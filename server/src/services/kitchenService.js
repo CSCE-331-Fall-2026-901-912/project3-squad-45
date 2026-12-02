@@ -8,7 +8,7 @@ const TICKET_ROWS_SQL = `
          to_char(o.order_time, 'HH12:MI AM') AS "placedAt",
          GREATEST(EXTRACT(EPOCH FROM (now() - o.order_time)), 0)::int AS "ageSeconds",
          p.name, oi.quantity, oi.toppings,
-         oi.ice_level AS "iceLevel", oi.sugar_level AS "sugarLevel"
+         oi.ice_level AS "iceLevel", oi.sugar_level AS "sugarLevel", oi.size, oi.temperature
     FROM orders o
     JOIN order_items oi ON oi.order_id = o.order_id
     JOIN products p ON p.product_id = oi.product_id`;

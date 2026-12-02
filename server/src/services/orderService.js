@@ -9,10 +9,10 @@ const ORDER_STATUS_OPEN = 'open';
 
 async function loadPrices(client, productIds) {
   const { rows } = await client.query(
-    'SELECT product_id, price FROM products WHERE product_id = ANY($1) AND is_available',
+    'SELECT product_id, price, category FROM products WHERE product_id = ANY($1) AND is_available',
     [productIds],
   );
-  return new Map(rows.map((row) => [row.product_id, row.price]));
+  return new Map(rows.map((row) => [row.product_id, { price: row.price, category: row.category }]));
 }
 
 // Total inventory consumption keyed by inventory item id: recipe ingredients
@@ -52,9 +52,14 @@ export async function createOrder(client, { items, employeeId, source, discountC
   const missing = requested.find((item) => !prices.has(item.productId));
   if (missing) throw badRequest(`Product ${missing.productId} is not available`);
 
+  const coldOnly = requested.find(
+    (item) => item.temperature === 'Hot' && prices.get(item.productId).category === ORDERING.COLD_ONLY_CATEGORY,
+  );
+  if (coldOnly) throw badRequest(`${ORDERING.COLD_ONLY_CATEGORY} drinks cannot be served hot`);
+
   const lines = requested.map((item) => ({
     ...item,
-    unitPrice: unitPrice(prices.get(item.productId), item.toppings.length),
+    unitPrice: unitPrice(prices.get(item.productId).price, item.toppings.length, item.size),
   }));
   const subtotal = orderTotal(lines);
   // Reports read total_cost, so it stores the amount actually charged.
@@ -73,10 +78,10 @@ export async function createOrder(client, { items, employeeId, source, discountC
   for (const line of lines) {
     await client.query(
       `INSERT INTO order_items
-         (order_item_id, order_id, product_id, quantity, unit_price, toppings, ice_level, sugar_level)
-       VALUES (nextval('order_items_order_item_id_seq'), $1, $2, $3, $4, $5, $6, $7)`,
+         (order_item_id, order_id, product_id, quantity, unit_price, toppings, ice_level, sugar_level, size, temperature)
+       VALUES (nextval('order_items_order_item_id_seq'), $1, $2, $3, $4, $5, $6, $7, $8, $9)`,
       [order.order_id, line.productId, line.quantity, line.unitPrice,
-        line.toppings.join(', ') || null, line.iceLevel, line.sugarLevel],
+        line.toppings.join(', ') || null, line.iceLevel, line.sugarLevel, line.size, line.temperature],
     );
   }
 

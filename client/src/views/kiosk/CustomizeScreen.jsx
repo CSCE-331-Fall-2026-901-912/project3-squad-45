@@ -23,6 +23,21 @@ export default function CustomizeScreen({ product, options, onAdd, onBack }) {
       <h2 id="customize-heading" className="kiosk__heading" tabIndex={-1} ref={headingRef}>
         Make it yours: {product.name}
       </h2>
+      <OptionStep title="Size">
+        {options.sizes.map((entry) => (
+          <button key={entry.value} type="button" className="option" aria-pressed={entry.value === config.size}
+                  onClick={() => config.setSize(entry.value)}>
+            {entry.label}{entry.upcharge > 0 && ` (+${formatMoney(entry.upcharge)})`}
+          </button>
+        ))}
+      </OptionStep>
+      <OptionStep title="Temperature">
+        {options.temperatures.map((value) => (
+          <button key={value} type="button" className="option" aria-pressed={value === config.temperature}
+                  disabled={value === 'Hot' && !config.canBeHot}
+                  onClick={() => config.setTemperature(value)}>{value}</button>
+        ))}
+      </OptionStep>
       <OptionStep title={`Toppings (${formatMoney(options.toppingPrice)} each, up to ${options.maxToppings})`}>
         {options.toppings.map((name) => (
           <button key={name} type="button" className="option" aria-pressed={config.toppings.includes(name)}
@@ -33,6 +48,7 @@ export default function CustomizeScreen({ product, options, onAdd, onBack }) {
       <OptionStep title="Ice">
         {options.iceLevels.map((level) => (
           <button key={level} type="button" className="option" aria-pressed={level === config.iceLevel}
+                  disabled={config.isHot}
                   onClick={() => config.setIceLevel(level)}>{level}</button>
         ))}
       </OptionStep>

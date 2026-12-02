@@ -15,6 +15,11 @@ router.get('/', (req, res) => {
     defaultIceLevel: ORDERING.DEFAULT_ICE_LEVEL,
     sugarLevels: ORDERING.SUGAR_LEVELS,
     defaultSugarLevel: ORDERING.DEFAULT_SUGAR_LEVEL,
+    sizes: ORDERING.SIZES,
+    defaultSize: ORDERING.DEFAULT_SIZE,
+    temperatures: ORDERING.TEMPERATURES,
+    defaultTemperature: ORDERING.DEFAULT_TEMPERATURE,
+    coldOnlyCategory: ORDERING.COLD_ONLY_CATEGORY,
   });
 });
 

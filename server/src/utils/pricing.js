@@ -3,8 +3,11 @@ import { badRequest } from './httpError.js';
 
 export const round2 = (amount) => Math.round(amount * 100) / 100;
 
-export const unitPrice = (basePrice, toppingCount) =>
-  round2(basePrice + toppingCount * ORDERING.TOPPING_PRICE);
+const sizeUpcharge = (size) =>
+  ORDERING.SIZES.find((entry) => entry.value === size)?.upcharge ?? 0;
+
+export const unitPrice = (basePrice, toppingCount, size = ORDERING.DEFAULT_SIZE) =>
+  round2(basePrice + sizeUpcharge(size) + toppingCount * ORDERING.TOPPING_PRICE);
 
 export const orderTotal = (lines) =>
   round2(lines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0));
@@ -16,7 +19,10 @@ function normalizeItem(item, index) {
   const productId = Number.parseInt(item?.productId, 10);
   const quantity = Number.parseInt(item?.quantity, 10);
   const toppings = item?.toppings ?? [];
-  const iceLevel = item?.iceLevel ?? ORDERING.DEFAULT_ICE_LEVEL;
+  const size = item?.size ?? ORDERING.DEFAULT_SIZE;
+  const temperature = item?.temperature ?? ORDERING.DEFAULT_TEMPERATURE;
+  // Hot drinks are served without ice.
+  const iceLevel = temperature === 'Hot' ? 'None' : (item?.iceLevel ?? ORDERING.DEFAULT_ICE_LEVEL);
   const sugarLevel = Number(item?.sugarLevel ?? ORDERING.DEFAULT_SUGAR_LEVEL);
   const errors = [];
 
@@ -29,10 +35,12 @@ function normalizeItem(item, index) {
       || !toppings.every((topping) => ORDERING.TOPPINGS.includes(topping))) {
     errors.push(`${label}: invalid toppings`);
   }
+  if (!ORDERING.SIZES.some((entry) => entry.value === size)) errors.push(`${label}: invalid size`);
+  if (!ORDERING.TEMPERATURES.includes(temperature)) errors.push(`${label}: invalid temperature`);
   if (!ORDERING.ICE_LEVELS.includes(iceLevel)) errors.push(`${label}: invalid ice level`);
   if (!SUGAR_VALUES.includes(sugarLevel)) errors.push(`${label}: invalid sugar level`);
 
-  return { errors, value: { productId, quantity, toppings, iceLevel, sugarLevel } };
+  return { errors, value: { productId, quantity, toppings, iceLevel, sugarLevel, size, temperature } };
 }
 
 // Validates the items of an order request; throws a 400 listing every problem.

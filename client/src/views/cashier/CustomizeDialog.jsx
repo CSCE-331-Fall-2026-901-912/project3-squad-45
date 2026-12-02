@@ -25,12 +25,19 @@ export default function CustomizeDialog({ product, options, onAdd, onCancel }) {
     <div className="dialog-backdrop" role="presentation">
       <div className="dialog" role="dialog" aria-modal="true" aria-label={`Customize ${product.name}`}>
         <h2>{product.name}</h2>
+        <ChipGroup legend="Size"
+                   choices={options.sizes.map((entry) => ({ key: entry.value, label: entry.upcharge > 0 ? `${entry.label} (+${formatMoney(entry.upcharge)})` : entry.label }))}
+                   isSelected={(value) => value === config.size} onToggle={config.setSize} />
+        <ChipGroup legend="Temperature" choices={asChoices(options.temperatures)}
+                   isSelected={(value) => value === config.temperature} onToggle={config.setTemperature}
+                   disabledWhen={(value) => value === 'Hot' && !config.canBeHot} />
         <ChipGroup legend={`Toppings (+${formatMoney(options.toppingPrice)} each, max ${options.maxToppings})`}
                    choices={asChoices(options.toppings)} isSelected={(name) => config.toppings.includes(name)}
                    onToggle={config.toggleTopping}
                    disabledWhen={(name) => config.atToppingLimit && !config.toppings.includes(name)} />
         <ChipGroup legend="Ice" choices={asChoices(options.iceLevels)}
-                   isSelected={(level) => level === config.iceLevel} onToggle={config.setIceLevel} />
+                   isSelected={(level) => level === config.iceLevel} onToggle={config.setIceLevel}
+                   disabledWhen={() => config.isHot} />
         <ChipGroup legend="Sugar" choices={options.sugarLevels.map((level) => ({ key: level.value, label: level.label }))}
                    isSelected={(value) => value === config.sugarLevel} onToggle={config.setSugarLevel} />
         <div className="dialog__footer">

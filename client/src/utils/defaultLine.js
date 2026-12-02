@@ -6,6 +6,8 @@ export function defaultLine(product, options) {
     toppings: [],
     iceLevel: options.defaultIceLevel,
     sugarLevel: options.defaultSugarLevel,
+    size: options.defaultSize ?? 'Regular',
+    temperature: options.defaultTemperature ?? 'Cold',
     quantity: 1,
     unitPrice: product.price,
   };

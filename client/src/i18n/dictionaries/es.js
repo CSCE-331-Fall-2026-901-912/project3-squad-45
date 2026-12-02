@@ -90,6 +90,10 @@ export default {
   // Customize and cart
   Toppings: 'Toppings',
   Ice: 'Hielo',
+  Size: 'Tamaño',
+  Temperature: 'Temperatura',
+  Cold: 'Frío',
+  Hot: 'Caliente',
   Sweetness: 'Dulzura',
   None: 'Ninguno',
   Less: 'Poco',

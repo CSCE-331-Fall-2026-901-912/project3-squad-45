@@ -40,8 +40,8 @@ export function useOrderCart(source) {
   // Resolves with { orderId, total, discountAmount } and empties the cart on success.
   const checkout = useCallback(
     async (extra = {}) => {
-      const items = lines.map(({ productId, quantity, toppings, iceLevel, sugarLevel }) => ({
-        productId, quantity, toppings, iceLevel, sugarLevel,
+      const items = lines.map(({ productId, quantity, toppings, iceLevel, sugarLevel, size, temperature }) => ({
+        productId, quantity, toppings, iceLevel, sugarLevel, size, temperature,
       }));
       const result = await submitOrder({ source, items, discountCode: discount?.code, ...extra });
       setLines([]);

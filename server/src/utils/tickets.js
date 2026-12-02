@@ -17,6 +17,8 @@ export function groupIntoTickets(rows) {
       toppings: row.toppings ? row.toppings.split(', ') : [],
       iceLevel: row.iceLevel,
       sugarLevel: row.sugarLevel,
+      size: row.size ?? 'Regular',
+      temperature: row.temperature ?? 'Cold',
     });
   }
   return [...tickets.values()];

@@ -33,6 +33,7 @@ export function buildSystemPrompt(menu, ordering, language = 'en') {
     'Never invent drinks, prices or ingredients. If unsure, say so.',
     'When you recommend drinks, call suggest_drinks with their ids and also write a short text reply.',
     `Toppings cost $${ordering.TOPPING_PRICE.toFixed(2)} each (up to ${ordering.MAX_TOPPINGS}): ${ordering.TOPPINGS.join(', ')}.`,
+    `Sizes: ${ordering.SIZES.map((size) => size.upcharge ? `${size.label} (+$${size.upcharge.toFixed(2)})` : size.label).join(', ')}. Drinks can be Cold or Hot (not ${ordering.COLD_ONLY_CATEGORY} drinks); hot drinks have no ice.`,
     `Ice levels: ${ordering.ICE_LEVELS.join(', ')}. Sweetness levels: ${ordering.SUGAR_LEVELS.map((level) => level.label).join(', ')}.`,
     'Menu:',
     drinks,

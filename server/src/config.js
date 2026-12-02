@@ -71,8 +71,19 @@ export const ORDERING = {
     { value: 0.5, label: '50%' },
     { value: 0.75, label: '75%' },
     { value: 1, label: '100%' },
+    { value: 1.25, label: 'Extra' },
   ],
   DEFAULT_SUGAR_LEVEL: 0.5,
+  // Price add-on per size, added to the menu price.
+  SIZES: [
+    { value: 'Regular', label: 'Regular', upcharge: 0 },
+    { value: 'Large', label: 'Large', upcharge: 0.75 },
+  ],
+  DEFAULT_SIZE: 'Regular',
+  TEMPERATURES: ['Cold', 'Hot'],
+  DEFAULT_TEMPERATURE: 'Cold',
+  // Category that cannot be served hot.
+  COLD_ONLY_CATEGORY: 'Slush',
 };
 
 export const REPORTS = {

@@ -17,6 +17,11 @@ test('splits comma-separated toppings into a list', () => {
   assert.deepEqual(ticket.items[0].toppings, ['Pudding', 'Red Bean']);
 });
 
+test('carries size and temperature, defaulting old rows', () => {
+  const [ticket] = groupIntoTickets([row(1, 'Taro Milk Tea', { size: 'Large', temperature: 'Hot' }), row(1, 'Mango Slush')]);
+  assert.deepEqual(ticket.items.map((item) => [item.size, item.temperature]), [['Large', 'Hot'], ['Regular', 'Cold']]);
+});
+
 test('returns an empty list for no rows', () => {
   assert.deepEqual(groupIntoTickets([]), []);
 });
