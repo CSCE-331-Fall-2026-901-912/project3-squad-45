@@ -22,7 +22,7 @@ const ORDER_SOURCE = 'kiosk';
 const IDLE_TIMEOUT_MS = 90_000;
 const CONFIRMATION_TIMEOUT_MS = 20_000;
 const SCREENS = {
-  WELCOME: 'welcome', HOME: 'home', MENU: 'menu', QUIZ: 'quiz', DETAIL: 'detail', CUSTOMIZE: 'customize', DONE: 'done',
+  WELCOME: 'welcome', HOME: 'home', MENU: 'menu', QUIZ: 'quiz', DETAIL: 'detail', CUSTOMIZE: 'customize', EDIT: 'edit', DONE: 'done',
 };
 
 function KioskContent() {
@@ -34,6 +34,8 @@ function KioskContent() {
   const [screen, setScreen] = useState(SCREENS.WELCOME);
   const [category, setCategory] = useState(ALL_DRINKS);
   const [selected, setSelected] = useState(null);
+  // The cart line being edited and the screen to return to afterwards.
+  const [editing, setEditing] = useState(null);
   const [orderId, setOrderId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
@@ -67,6 +69,11 @@ function KioskContent() {
   const openDrink = (product) => { setSelected(product); setScreen(SCREENS.DETAIL); };
   const browse = (nextCategory = ALL_DRINKS) => { setCategory(nextCategory); setScreen(SCREENS.MENU); };
   const slotProps = { products: menu.data, options: options.data, cart, onSelectProduct: openDrink };
+
+  const editLine = (line) => {
+    setEditing({ line, returnTo: screen });
+    setScreen(SCREENS.EDIT);
+  };
 
   async function handleCheckout() {
     setSubmitting(true);
@@ -107,12 +114,18 @@ function KioskContent() {
         {screen === SCREENS.CUSTOMIZE && (
           <CustomizeScreen key={selected.productId} product={selected} options={options.data}
                            onBack={() => setScreen(SCREENS.DETAIL)}
-                           onAdd={(line) => { cart.addLine(line); browse(category); }} />
+                           onSave={(line) => { cart.addLine(line); browse(category); }} />
+        )}
+        {screen === SCREENS.EDIT && (
+          <CustomizeScreen key={`edit-${editing.line.lineId}`} initial={editing.line} options={options.data}
+                           product={menu.data.find((item) => item.productId === editing.line.productId)}
+                           onBack={() => setScreen(editing.returnTo)}
+                           onSave={(line) => { cart.updateLine(editing.line.lineId, line); setScreen(editing.returnTo); }} />
         )}
         {screen === SCREENS.DONE && <ConfirmationScreen orderId={orderId} onDone={reset} />}
       </main>
-      {screen !== SCREENS.DONE && cart.lines.length > 0 && (
-        <div ref={cartRef}><CartPanel cart={cart} submitting={submitting} error={error} onCheckout={handleCheckout} /></div>
+      {screen !== SCREENS.DONE && screen !== SCREENS.EDIT && cart.lines.length > 0 && (
+        <div ref={cartRef}><CartPanel cart={cart} submitting={submitting} error={error} onCheckout={handleCheckout} onEdit={editLine} /></div>
       )}
       {overlays.map(({ key, Component }) => <Component key={key} {...slotProps} />)}
     </>,

@@ -1,17 +1,21 @@
 import { useMemo, useState } from 'react';
 
 // State for customizing one drink (toppings, ice, sugar, quantity) and its price.
-export function useDrinkConfig(product, options) {
-  const [toppings, setToppings] = useState([]);
-  const [iceLevel, setIceLevel] = useState(options.defaultIceLevel);
-  const [sugarLevel, setSugarLevel] = useState(options.defaultSugarLevel);
-  const [quantity, setQuantity] = useState(1);
-  const [size, setSize] = useState(options.defaultSize);
-  const [temperature, setTemperatureState] = useState(options.defaultTemperature);
+// Pass an existing cart line as `initial` to edit it.
+export function useDrinkConfig(product, options, initial) {
+  const [toppings, setToppings] = useState(initial?.toppings ?? []);
+  const [iceLevel, setIceLevel] = useState(initial?.iceLevel ?? options.defaultIceLevel);
+  const [sugarLevel, setSugarLevel] = useState(initial?.sugarLevel ?? options.defaultSugarLevel);
+  const [quantity, setQuantity] = useState(initial?.quantity ?? 1);
+  const [size, setSize] = useState(initial?.size ?? options.defaultSize);
+  const [temperature, setTemperatureState] = useState(initial?.temperature ?? options.defaultTemperature);
   const canBeHot = product.category !== options.coldOnlyCategory;
   const isHot = temperature === 'Hot';
+  const temperatures = options.temperatures.filter((value) => value !== 'Hot' || canBeHot);
 
   const setTemperature = (value) => {
+    // Re-tapping the current choice must not reset the chosen ice level.
+    if (value === temperature) return;
     setTemperatureState(value);
     if (value === 'Hot') setIceLevel('None');
     else setIceLevel(options.defaultIceLevel);
@@ -45,7 +49,7 @@ export function useDrinkConfig(product, options) {
 
   return {
     toppings, iceLevel, sugarLevel, quantity, unitPrice, line,
-    size, temperature, isHot, canBeHot,
+    size, temperature, temperatures, isHot,
     toggleTopping, setIceLevel, setSugarLevel, setSize, setTemperature, changeQuantity,
     atToppingLimit: toppings.length >= options.maxToppings,
   };

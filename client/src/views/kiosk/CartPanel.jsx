@@ -1,6 +1,6 @@
 import { formatMoney } from '../../utils/money';
 
-export default function CartPanel({ cart, submitting, error, onCheckout }) {
+export default function CartPanel({ cart, submitting, error, onCheckout, onEdit }) {
   return (
     <section className="cart" aria-label="Your order">
       <ul className="cart__lines" aria-live="polite">
@@ -12,6 +12,8 @@ export default function CartPanel({ cart, submitting, error, onCheckout }) {
             </span>
             <span>
               {formatMoney(line.unitPrice * line.quantity)}{' '}
+              <button type="button" className="cart__edit" aria-label={`Edit ${line.name}`}
+                      onClick={() => onEdit(line)}>Edit</button>{' '}
               <button type="button" className="cart__remove" aria-label={`Remove ${line.name}`}
                       onClick={() => cart.removeLine(line.lineId)}>✕</button>
             </span>

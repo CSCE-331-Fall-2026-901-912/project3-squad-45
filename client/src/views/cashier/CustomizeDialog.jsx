@@ -17,20 +17,19 @@ function ChipGroup({ legend, choices, isSelected, onToggle, disabledWhen = () =>
   );
 }
 
-export default function CustomizeDialog({ product, options, onAdd, onCancel }) {
-  const config = useDrinkConfig(product, options);
+export default function CustomizeDialog({ product, options, initial, onSave, onCancel }) {
+  const config = useDrinkConfig(product, options, initial);
   const asChoices = (values) => values.map((value) => ({ key: value, label: value }));
 
   return (
     <div className="dialog-backdrop" role="presentation">
-      <div className="dialog" role="dialog" aria-modal="true" aria-label={`Customize ${product.name}`}>
+      <div className="dialog" role="dialog" aria-modal="true" aria-label={`${initial ? 'Edit' : 'Customize'} ${product.name}`}>
         <h2>{product.name}</h2>
         <ChipGroup legend="Size"
                    choices={options.sizes.map((entry) => ({ key: entry.value, label: entry.upcharge > 0 ? `${entry.label} (+${formatMoney(entry.upcharge)})` : entry.label }))}
                    isSelected={(value) => value === config.size} onToggle={config.setSize} />
-        <ChipGroup legend="Temperature" choices={asChoices(options.temperatures)}
-                   isSelected={(value) => value === config.temperature} onToggle={config.setTemperature}
-                   disabledWhen={(value) => value === 'Hot' && !config.canBeHot} />
+        <ChipGroup legend="Temperature" choices={asChoices(config.temperatures)}
+                   isSelected={(value) => value === config.temperature} onToggle={config.setTemperature} />
         <ChipGroup legend={`Toppings (+${formatMoney(options.toppingPrice)} each, max ${options.maxToppings})`}
                    choices={asChoices(options.toppings)} isSelected={(name) => config.toppings.includes(name)}
                    onToggle={config.toggleTopping}
@@ -48,8 +47,8 @@ export default function CustomizeDialog({ product, options, onAdd, onCancel }) {
           </div>
           <div className="dialog__actions">
             <button type="button" className="dialog__cancel" onClick={onCancel}>Cancel</button>
-            <button type="button" className="dialog__add" onClick={() => onAdd(config.line)}>
-              Add · {formatMoney(config.unitPrice * config.quantity)}
+            <button type="button" className="dialog__add" onClick={() => onSave(config.line)}>
+              {initial ? 'Save' : 'Add'} · {formatMoney(config.unitPrice * config.quantity)}
             </button>
           </div>
         </div>

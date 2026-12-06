@@ -146,7 +146,7 @@
 .cart { position: sticky; bottom: 0; z-index: 15; padding: 16px 32px; background: var(--k-surface); border-top: 4px solid var(--k-primary); box-shadow: 0 -4px 12px rgb(0 0 0 / 15%); }
 .cart__lines { margin: 0 0 12px; max-height: 20vh; overflow-y: auto; }
 .cart__line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--k-border); }
-.cart__remove { min-height: 56px; min-width: 56px; border-radius: 28px; border: 2px solid var(--k-primary); background: var(--k-surface); color: var(--k-primary); }
+.cart__edit, .cart__remove { min-height: 56px; min-width: 56px; border-radius: 28px; border: 2px solid var(--k-primary); background: var(--k-surface); color: var(--k-primary); }
 .cart__footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .cart__total { font-size: 1.5em; font-weight: 900; }
 

@@ -11,8 +11,8 @@ function OptionStep({ title, children }) {
   );
 }
 
-export default function CustomizeScreen({ product, options, onAdd, onBack }) {
-  const config = useDrinkConfig(product, options);
+export default function CustomizeScreen({ product, options, initial, onSave, onBack }) {
+  const config = useDrinkConfig(product, options, initial);
   const headingRef = useRef(null);
 
   // Move focus to the heading so screen reader users hear the new screen.
@@ -32,9 +32,8 @@ export default function CustomizeScreen({ product, options, onAdd, onBack }) {
         ))}
       </OptionStep>
       <OptionStep title="Temperature">
-        {options.temperatures.map((value) => (
+        {config.temperatures.map((value) => (
           <button key={value} type="button" className="option" aria-pressed={value === config.temperature}
-                  disabled={value === 'Hot' && !config.canBeHot}
                   onClick={() => config.setTemperature(value)}>{value}</button>
         ))}
       </OptionStep>
@@ -65,8 +64,8 @@ export default function CustomizeScreen({ product, options, onAdd, onBack }) {
           <button type="button" aria-label="More" onClick={() => config.changeQuantity(1)}>+</button>
         </div>
         <button type="button" className="big-btn" onClick={onBack}>Back</button>
-        <button type="button" className="big-btn big-btn--primary" onClick={() => onAdd(config.line)}>
-          Add to order · {formatMoney(config.unitPrice * config.quantity)}
+        <button type="button" className="big-btn big-btn--primary" onClick={() => onSave(config.line)}>
+          {initial ? 'Save changes' : 'Add to order'}{' · '}{formatMoney(config.unitPrice * config.quantity)}
         </button>
       </div>
     </section>

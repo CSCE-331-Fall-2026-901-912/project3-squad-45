@@ -2,7 +2,7 @@ import { formatMoney } from '../../utils/money';
 
 const sugarLabel = (value, levels) => levels.find((level) => level.value === value)?.label ?? value;
 
-export default function OrderTicket({ cart, sugarLevels, submitting, notice, error, onSubmit }) {
+export default function OrderTicket({ cart, sugarLevels, submitting, notice, error, onSubmit, onEdit }) {
   return (
     <aside className="ticket" aria-label="Current order">
       <h2>Current order</h2>
@@ -16,6 +16,8 @@ export default function OrderTicket({ cart, sugarLevels, submitting, notice, err
               {[line.size, line.temperature, ...line.toppings, `Ice: ${line.iceLevel}`, `Sugar: ${sugarLabel(line.sugarLevel, sugarLevels)}`].join(' · ')}
               {' · '}{formatMoney(line.unitPrice * line.quantity)}
             </span>
+            <button type="button" className="ticket__edit" aria-label={`Edit ${line.name}`}
+                    onClick={() => onEdit(line)}>Edit</button>
             <button type="button" className="ticket__remove" aria-label={`Remove ${line.name}`}
                     onClick={() => cart.removeLine(line.lineId)}>✕</button>
           </li>

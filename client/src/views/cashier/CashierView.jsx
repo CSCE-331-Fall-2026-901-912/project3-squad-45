@@ -21,6 +21,7 @@ export default function CashierView() {
 
   const [category, setCategory] = useState(null);
   const [cashierId, setCashierId] = useState('');
+  // The drink open in the customize dialog; `line` is set when editing a ticket line.
   const [selected, setSelected] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [notice, setNotice] = useState(null);
@@ -62,14 +63,20 @@ export default function CashierView() {
       </header>
       <main className="cashier__menu" id="main">
         <ProductGrid products={menu.data} categories={options.data.categories} activeCategory={category}
-                     onCategoryChange={setCategory} onSelect={setSelected} />
+                     onCategoryChange={setCategory} onSelect={(product) => setSelected({ product })} />
       </main>
       <OrderTicket cart={cart} sugarLevels={options.data.sugarLevels} submitting={submitting}
-                   notice={notice} error={error} onSubmit={handleSubmit} />
+                   notice={notice} error={error} onSubmit={handleSubmit}
+                   onEdit={(line) => setSelected({ product: menu.data.find((item) => item.productId === line.productId), line })} />
       {selected && (
-        <CustomizeDialog product={selected} options={options.data}
+        <CustomizeDialog product={selected.product} options={options.data} initial={selected.line}
                          onCancel={() => setSelected(null)}
-                         onAdd={(line) => { cart.addLine(line); setNotice(null); setSelected(null); }} />
+                         onSave={(line) => {
+                           if (selected.line) cart.updateLine(selected.line.lineId, line);
+                           else cart.addLine(line);
+                           setNotice(null);
+                           setSelected(null);
+                         }} />
       )}
     </div>
   );

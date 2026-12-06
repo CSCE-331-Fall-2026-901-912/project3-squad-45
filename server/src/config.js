@@ -71,7 +71,7 @@ export const ORDERING = {
     { value: 0.5, label: '50%' },
     { value: 0.75, label: '75%' },
     { value: 1, label: '100%' },
-    { value: 1.25, label: 'Extra' },
+    { value: 1.25, label: '125%' },
   ],
   DEFAULT_SUGAR_LEVEL: 0.5,
   // Price add-on per size, added to the menu price.

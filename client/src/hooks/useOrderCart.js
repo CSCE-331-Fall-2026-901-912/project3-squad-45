@@ -18,6 +18,11 @@ export function useOrderCart(source) {
     (line) => setLines((current) => [...current, { ...line, lineId: nextLineId++ }]),
     [],
   );
+  const updateLine = useCallback(
+    (lineId, line) => setLines((current) =>
+      current.map((existing) => (existing.lineId === lineId ? { ...line, lineId } : existing))),
+    [],
+  );
   const removeLine = useCallback(
     (lineId) => setLines((current) => current.filter((line) => line.lineId !== lineId)),
     [],
@@ -52,7 +57,7 @@ export function useOrderCart(source) {
   );
 
   return {
-    lines, total, itemCount, addLine, removeLine, clear, checkout,
+    lines, total, itemCount, addLine, updateLine, removeLine, clear, checkout,
     discount, discountAmount, payable, removeDiscount,
   };
 }
