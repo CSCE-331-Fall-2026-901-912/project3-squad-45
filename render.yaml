@@ -24,7 +24,7 @@ services:
       - key: SESSION_SECRET
         generateValue: true
       - key: MANAGER_EMAILS
-        value: reveille.bubbletea@gmail.com,kavyaagar@tamu.edu
+        value: reveille.bubbletea@gmail.com,kavyaagar@tamu.edu,advaithparab@tamu.edu
       - key: GOOGLE_TRANSLATE_API_KEY
         sync: false
       - key: NVIDIA_API_KEY
