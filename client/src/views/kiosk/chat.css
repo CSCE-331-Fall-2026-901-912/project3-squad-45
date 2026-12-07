@@ -1,9 +1,10 @@
-/* Sits above the sticky cart bar so it never covers the Place order button. */
-.chat-launcher, .chat { --chat-bottom: 130px; }
-/* Menu assistant. Colors come from the kiosk's --k-* variables so the high-contrast theme applies. */
-.chat-launcher { position: fixed; right: 24px; bottom: var(--chat-bottom); z-index: 30; min-height: 64px; padding: 0 28px; border: 3px solid var(--k-primary); border-radius: 32px; background: var(--k-accent); color: var(--k-on-accent); font-weight: 800; box-shadow: 0 6px 16px rgb(0 0 0 / 30%); }
+/* Menu assistant: a tab on the right edge that pulls out a drawer, clear of the sticky cart bar.
+   Colors come from the kiosk's --k-* variables so the high-contrast theme applies. */
+.chat-launcher { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 30; writing-mode: vertical-rl; min-width: 48px; padding: 20px 8px; border: 3px solid var(--k-primary); border-right: 0; border-radius: 16px 0 0 16px; background: var(--k-accent); color: var(--k-on-accent); font-weight: 800; box-shadow: 0 6px 16px rgb(0 0 0 / 30%); }
 
-.chat { position: fixed; right: 24px; bottom: var(--chat-bottom); z-index: 30; display: flex; flex-direction: column; width: min(26em, 94vw); max-height: calc(100vh - var(--chat-bottom) - 24px); border: 4px solid var(--k-primary); border-radius: 24px; background: var(--k-surface); color: var(--k-text); box-shadow: 0 8px 24px rgb(0 0 0 / 35%); overflow: hidden; }
+.chat { position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; display: flex; flex-direction: column; width: min(26em, 94vw); border-left: 4px solid var(--k-primary); border-radius: 24px 0 0 24px; background: var(--k-surface); color: var(--k-text); box-shadow: 0 8px 24px rgb(0 0 0 / 35%); overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) { .chat { animation: chat-pull-out 0.25s ease-out; } }
+@keyframes chat-pull-out { from { transform: translateX(100%); } }
 .chat__header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; background: var(--k-primary); color: var(--k-on-primary); }
 .chat__header h2 { margin: 0; font-size: 1.1em; }
 .chat__header button { min-height: 44px; padding: 0 14px; margin-left: 6px; border: 2px solid var(--k-on-primary); border-radius: 22px; background: transparent; color: inherit; font-weight: 700; }
