@@ -1,6 +1,6 @@
 -- Ice cream topping stock, a Food category with popcorn chicken, and bottled water.
-INSERT INTO inventory (item_id, name, vendor, quantity_on_hand, unit, reorder_level, fill_amount)
-SELECT (SELECT COALESCE(MAX(item_id), 0) + 1 FROM inventory), 'Ice Cream', 'Local Dairy', 200, 'oz', 40, 200
+INSERT INTO inventory (item_id, name, vendor, quantity_on_hand, unit, purchase_cost, reorder_level, fill_amount)
+SELECT (SELECT COALESCE(MAX(item_id), 0) + 1 FROM inventory), 'Ice Cream', 'Local Dairy', 200, 'oz', 0.10, 40, 200
  WHERE NOT EXISTS (SELECT 1 FROM inventory WHERE name = 'Ice Cream');
 
 INSERT INTO products (product_id, name, price, popularity, category, is_available, description, tags)
