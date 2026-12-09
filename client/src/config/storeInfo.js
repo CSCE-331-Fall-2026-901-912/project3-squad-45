@@ -14,6 +14,7 @@ export const STORE_INFO = {
     'Classic Tea': 'Clean, simple, freshly brewed.',
     Slush: 'Frozen and fun. Perfect for Texas heat.',
     Specialty: 'Seasonal and surprising.',
+    Food: 'Crispy bites to pair with your drink.',
   },
 };
 

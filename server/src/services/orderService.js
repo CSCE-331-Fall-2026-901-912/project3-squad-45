@@ -1,7 +1,7 @@
 import { ORDERING } from '../config.js';
 import { withTransaction } from '../db/pool.js';
 import { badRequest } from '../utils/httpError.js';
-import { applyDiscount, orderTotal, unitPrice, validateOrderItems } from '../utils/pricing.js';
+import { applyDiscount, applyProductRules, orderTotal, unitPrice, validateOrderItems } from '../utils/pricing.js';
 import { attachOrderToCode, claimDiscount } from './gameService.js';
 import { ORDER_EVENTS, publish } from './orderEvents.js';
 
@@ -9,10 +9,10 @@ const ORDER_STATUS_OPEN = 'open';
 
 async function loadPrices(client, productIds) {
   const { rows } = await client.query(
-    'SELECT product_id, price, category FROM products WHERE product_id = ANY($1) AND is_available',
+    'SELECT product_id, name, price, category FROM products WHERE product_id = ANY($1) AND is_available',
     [productIds],
   );
-  return new Map(rows.map((row) => [row.product_id, { price: row.price, category: row.category }]));
+  return new Map(rows.map((row) => [row.product_id, { name: row.name, price: row.price, category: row.category }]));
 }
 
 // Total inventory consumption keyed by inventory item id: recipe ingredients
@@ -47,12 +47,13 @@ async function calculateInventoryUse(client, lines) {
 // Writes the order, its items and the inventory deductions using `client`,
 // so callers control the transaction.
 export async function createOrder(client, { items, employeeId, source, discountCode = null }) {
-  const requested = validateOrderItems(items);
-  const prices = await loadPrices(client, [...new Set(requested.map((item) => item.productId))]);
-  const missing = requested.find((item) => !prices.has(item.productId));
+  const validated = validateOrderItems(items);
+  const prices = await loadPrices(client, [...new Set(validated.map((item) => item.productId))]);
+  const missing = validated.find((item) => !prices.has(item.productId));
   if (missing) throw badRequest(`Product ${missing.productId} is not available`);
 
-  const coldOnly = requested.find(
+  const requested = validated.map((item) => applyProductRules(item, prices.get(item.productId)));
+  const coldOnly = validated.find(
     (item) => item.temperature === 'Hot' && prices.get(item.productId).category === ORDERING.COLD_ONLY_CATEGORY,
   );
   if (coldOnly) throw badRequest(`${ORDERING.COLD_ONLY_CATEGORY} drinks cannot be served hot`);

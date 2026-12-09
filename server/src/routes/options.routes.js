@@ -20,6 +20,9 @@ router.get('/', (req, res) => {
     temperatures: ORDERING.TEMPERATURES,
     defaultTemperature: ORDERING.DEFAULT_TEMPERATURE,
     coldOnlyCategory: ORDERING.COLD_ONLY_CATEGORY,
+    noIceCategories: ORDERING.NO_ICE_CATEGORIES,
+    noCustomizationCategories: ORDERING.NO_CUSTOMIZATION_CATEGORIES,
+    noCustomizationProducts: ORDERING.NO_CUSTOMIZATION_PRODUCTS,
   });
 });
 

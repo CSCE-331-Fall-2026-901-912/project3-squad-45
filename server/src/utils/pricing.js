@@ -43,6 +43,28 @@ function normalizeItem(item, index) {
   return { errors, value: { productId, quantity, toppings, iceLevel, sugarLevel, size, temperature } };
 }
 
+export const isPlainProduct = (product) =>
+  ORDERING.NO_CUSTOMIZATION_CATEGORIES.includes(product.category)
+  || ORDERING.NO_CUSTOMIZATION_PRODUCTS.includes(product.name);
+
+// Resets options a product does not offer (plain items, slush ice) to their defaults.
+export function applyProductRules(item, product) {
+  if (isPlainProduct(product)) {
+    return {
+      ...item,
+      toppings: [],
+      size: ORDERING.DEFAULT_SIZE,
+      temperature: ORDERING.DEFAULT_TEMPERATURE,
+      iceLevel: ORDERING.DEFAULT_ICE_LEVEL,
+      sugarLevel: ORDERING.DEFAULT_SUGAR_LEVEL,
+    };
+  }
+  if (ORDERING.NO_ICE_CATEGORIES.includes(product.category)) {
+    return { ...item, iceLevel: ORDERING.DEFAULT_ICE_LEVEL };
+  }
+  return item;
+}
+
 // Validates the items of an order request; throws a 400 listing every problem.
 export function validateOrderItems(items) {
   if (!Array.isArray(items) || items.length === 0) throw badRequest('Order has no items');

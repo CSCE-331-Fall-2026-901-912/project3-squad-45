@@ -10,5 +10,8 @@ export function defaultLine(product, options) {
     temperature: options.defaultTemperature ?? 'Cold',
     quantity: 1,
     unitPrice: product.price,
+    plain: options.noCustomizationCategories?.includes(product.category)
+      || options.noCustomizationProducts?.includes(product.name) || false,
+    noIce: options.noIceCategories?.includes(product.category) || false,
   };
 }

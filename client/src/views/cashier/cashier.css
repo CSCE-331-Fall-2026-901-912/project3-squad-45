@@ -43,3 +43,8 @@
 .dialog__actions button { min-height: 52px; padding: 0 20px; border-radius: 8px; border: 0; font-weight: 700; }
 .dialog__add { background: var(--success); color: var(--white); }
 .dialog__cancel { background: #4a393c; color: var(--white); }
+
+.dialog--confirm { text-align: center; }
+.confirm__number { font-size: 2rem; font-weight: 700; margin: 0 0 8px; }
+.confirm__lines { list-style: none; margin: 0 0 12px; padding: 0; }
+.dialog--confirm .dialog__add { min-height: 52px; padding: 0 32px; border-radius: 8px; border: 0; font-weight: 700; }

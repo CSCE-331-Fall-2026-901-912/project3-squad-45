@@ -46,7 +46,7 @@ export const AUTH = {
 };
 
 export const MENU = {
-  CATEGORIES: ['Milk Tea', 'Fruit Tea', 'Classic Tea', 'Slush', 'Specialty'],
+  CATEGORIES: ['Milk Tea', 'Fruit Tea', 'Classic Tea', 'Slush', 'Specialty', 'Food'],
   NAME_MAX_LENGTH: 100,
   PRICE_MAX: 50,
 };
@@ -56,13 +56,13 @@ export const ORDERING = {
   KIOSK_EMPLOYEE_ID: 0,
   CASHIER_ROLE: 'Cashier',
   TOPPING_PRICE: 0.5,
-  MAX_TOPPINGS: 3,
+  MAX_TOPPINGS: 4,
   MAX_QUANTITY: 20,
   MAX_ITEMS_PER_ORDER: 50,
   // Ounces of the matching inventory item consumed per topping serving.
   TOPPING_INVENTORY_USE: 1,
   // Names must match inventory item names.
-  TOPPINGS: ['Tapioca Pearls', 'Lychee Jelly', 'Pudding', 'Red Bean', 'Honey Jelly'],
+  TOPPINGS: ['Tapioca Pearls', 'Lychee Jelly', 'Pudding', 'Red Bean', 'Honey Jelly', 'Ice Cream'],
   ICE_LEVELS: ['None', 'Less', 'Regular', 'Extra'],
   DEFAULT_ICE_LEVEL: 'Regular',
   SUGAR_LEVELS: [
@@ -84,6 +84,11 @@ export const ORDERING = {
   DEFAULT_TEMPERATURE: 'Cold',
   // Category that cannot be served hot.
   COLD_ONLY_CATEGORY: 'Slush',
+  // Slushes are blended with ice, so the ice level cannot be changed.
+  NO_ICE_CATEGORIES: ['Slush'],
+  // Items sold as-is: no size, temperature, toppings, ice or sweetness choices.
+  NO_CUSTOMIZATION_CATEGORIES: ['Food'],
+  NO_CUSTOMIZATION_PRODUCTS: ['Water'],
 };
 
 export const REPORTS = {

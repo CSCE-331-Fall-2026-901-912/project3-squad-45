@@ -249,4 +249,17 @@ export default {
   'Whisked matcha with steamed-style milk. Smooth and earthy.': '搅打抹茶配蒸奶风味牛奶，顺滑带泥土香。',
   'Tea with fresh milk instead of creamer. Light and silky.': '用鲜奶代替奶精的茶饮，清淡丝滑。',
   'Seasonal pumpkin spice with cinnamon and cream.': '季节限定的南瓜香料，搭配肉桂与奶油。',
+
+  // Food, water, ice cream and order confirmation
+  Food: '美食',
+  'Crispy bites to pair with your drink.': '酥脆小食，搭配饮品刚刚好。',
+  'Ice Cream': '冰淇淋',
+  'Popcorn Chicken': '盐酥鸡',
+  Water: '矿泉水',
+  'Crispy, bite-sized chicken tossed in our house seasoning. The perfect boba sidekick.': '外酥里嫩的一口鸡块，裹上本店秘制调味。与波霸绝配。',
+  'Cold, plain bottled water.': '冰凉的瓶装饮用水。',
+  'Order placed': '下单成功',
+  'Order #{0}': '订单 #{0}',
+  'Total charged:': '实付金额：',
+  'The order was sent to the kitchen.': '订单已发送到厨房。',
 };

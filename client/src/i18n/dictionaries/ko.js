@@ -249,4 +249,17 @@ export default {
   'Whisked matcha with steamed-style milk. Smooth and earthy.': '곱게 푼 말차에 스팀 우유 스타일을 더했어요. 부드럽고 구수해요.',
   'Tea with fresh milk instead of creamer. Light and silky.': '크리머 대신 생우유를 넣은 차. 가볍고 부드러워요.',
   'Seasonal pumpkin spice with cinnamon and cream.': '시나몬과 크림을 더한 계절 한정 펌킨 스파이스.',
+
+  // Food, water, ice cream and order confirmation
+  Food: '푸드',
+  'Crispy bites to pair with your drink.': '음료와 함께 즐기는 바삭한 간식.',
+  'Ice Cream': '아이스크림',
+  'Popcorn Chicken': '팝콘 치킨',
+  Water: '물',
+  'Crispy, bite-sized chicken tossed in our house seasoning. The perfect boba sidekick.': '특제 시즈닝을 입힌 바삭한 한입 치킨. 보바와 완벽한 조합이에요.',
+  'Cold, plain bottled water.': '시원하고 깨끗한 병물.',
+  'Order placed': '주문 완료',
+  'Order #{0}': '주문 번호 {0}',
+  'Total charged:': '결제 금액:',
+  'The order was sent to the kitchen.': '주문이 주방으로 전달되었습니다.',
 };

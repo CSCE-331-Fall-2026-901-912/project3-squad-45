@@ -25,6 +25,7 @@ export default function CustomizeDialog({ product, options, initial, onSave, onC
     <div className="dialog-backdrop" role="presentation">
       <div className="dialog" role="dialog" aria-modal="true" aria-label={`${initial ? 'Edit' : 'Customize'} ${product.name}`}>
         <h2>{product.name}</h2>
+        {!config.plain && <>
         <ChipGroup legend="Size"
                    choices={options.sizes.map((entry) => ({ key: entry.value, label: entry.upcharge > 0 ? `${entry.label} (+${formatMoney(entry.upcharge)})` : entry.label }))}
                    isSelected={(value) => value === config.size} onToggle={config.setSize} />
@@ -34,11 +35,12 @@ export default function CustomizeDialog({ product, options, initial, onSave, onC
                    choices={asChoices(options.toppings)} isSelected={(name) => config.toppings.includes(name)}
                    onToggle={config.toggleTopping}
                    disabledWhen={(name) => config.atToppingLimit && !config.toppings.includes(name)} />
-        <ChipGroup legend="Ice" choices={asChoices(options.iceLevels)}
+        {!config.noIce && <ChipGroup legend="Ice" choices={asChoices(options.iceLevels)}
                    isSelected={(level) => level === config.iceLevel} onToggle={config.setIceLevel}
-                   disabledWhen={() => config.isHot} />
+                   disabledWhen={() => config.isHot} />}
         <ChipGroup legend="Sugar" choices={options.sugarLevels.map((level) => ({ key: level.value, label: level.label }))}
                    isSelected={(value) => value === config.sugarLevel} onToggle={config.setSugarLevel} />
+        </>}
         <div className="dialog__footer">
           <div className="qty">
             <button type="button" aria-label="Decrease quantity" onClick={() => config.changeQuantity(-1)}>−</button>

@@ -7,7 +7,7 @@ export default function CartPanel({ cart, submitting, error, onCheckout, onEdit 
         {cart.lines.map((line) => (
           <li key={line.lineId} className="cart__line">
             <span>
-              {line.quantity} × {line.size} {line.temperature === 'Hot' ? 'Hot ' : ''}{line.name}
+              {line.quantity} × {line.plain ? '' : `${line.size} ${line.temperature === 'Hot' ? 'Hot ' : ''}`}{line.name}
               {line.toppings.length > 0 && ` (${line.toppings.join(', ')})`}
             </span>
             <span>

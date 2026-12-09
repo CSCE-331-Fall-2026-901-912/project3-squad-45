@@ -249,4 +249,17 @@ export default {
   'Whisked matcha with steamed-style milk. Smooth and earthy.': 'फेंटे हुए माचा के साथ स्टीम्ड दूध जैसा स्वाद। मुलायम और मिट्टी जैसी खुशबू।',
   'Tea with fresh milk instead of creamer. Light and silky.': 'क्रीमर की जगह ताज़े दूध वाली चाय। हल्की और रेशमी।',
   'Seasonal pumpkin spice with cinnamon and cream.': 'दालचीनी और क्रीम के साथ मौसमी पंपकिन स्पाइस।',
+
+  // Food, water, ice cream and order confirmation
+  Food: 'खाना',
+  'Crispy bites to pair with your drink.': 'आपके ड्रिंक के साथ कुरकुरे स्नैक्स।',
+  'Ice Cream': 'आइसक्रीम',
+  'Popcorn Chicken': 'पॉपकॉर्न चिकन',
+  Water: 'पानी',
+  'Crispy, bite-sized chicken tossed in our house seasoning. The perfect boba sidekick.': 'हमारे खास मसाले में लिपटे कुरकुरे चिकन के छोटे टुकड़े। बोबा के साथ बिल्कुल सही।',
+  'Cold, plain bottled water.': 'ठंडा, सादा बोतलबंद पानी।',
+  'Order placed': 'ऑर्डर हो गया',
+  'Order #{0}': 'ऑर्डर #{0}',
+  'Total charged:': 'कुल राशि:',
+  'The order was sent to the kitchen.': 'ऑर्डर किचन को भेज दिया गया है।',
 };

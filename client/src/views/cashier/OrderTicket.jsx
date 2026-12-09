@@ -13,8 +13,11 @@ export default function OrderTicket({ cart, sugarLevels, submitting, notice, err
           <li key={line.lineId} className="ticket__line">
             <span>{line.quantity} × {line.name}</span>
             <span className="ticket__detail">
-              {[line.size, line.temperature, ...line.toppings, `Ice: ${line.iceLevel}`, `Sugar: ${sugarLabel(line.sugarLevel, sugarLevels)}`].join(' · ')}
-              {' · '}{formatMoney(line.unitPrice * line.quantity)}
+              {(line.plain ? [] : [
+                line.size, line.temperature, ...line.toppings,
+                ...(line.noIce ? [] : [`Ice: ${line.iceLevel}`]),
+                `Sugar: ${sugarLabel(line.sugarLevel, sugarLevels)}`,
+              ]).concat(formatMoney(line.unitPrice * line.quantity)).join(' · ')}
             </span>
             <button type="button" className="ticket__edit" aria-label={`Edit ${line.name}`}
                     onClick={() => onEdit(line)}>Edit</button>

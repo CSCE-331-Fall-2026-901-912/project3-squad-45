@@ -9,6 +9,10 @@ export function useDrinkConfig(product, options, initial) {
   const [quantity, setQuantity] = useState(initial?.quantity ?? 1);
   const [size, setSize] = useState(initial?.size ?? options.defaultSize);
   const [temperature, setTemperatureState] = useState(initial?.temperature ?? options.defaultTemperature);
+  // Plain items (water, food) have no choices; slush has everything but ice.
+  const plain = options.noCustomizationCategories?.includes(product.category)
+    || options.noCustomizationProducts?.includes(product.name) || false;
+  const noIce = plain || options.noIceCategories?.includes(product.category) || false;
   const canBeHot = product.category !== options.coldOnlyCategory;
   const isHot = temperature === 'Hot';
   const temperatures = options.temperatures.filter((value) => value !== 'Hot' || canBeHot);
@@ -43,13 +47,15 @@ export function useDrinkConfig(product, options, initial) {
       temperature,
       quantity,
       unitPrice,
+      plain,
+      noIce,
     }),
-    [product, toppings, iceLevel, sugarLevel, size, temperature, quantity, unitPrice],
+    [product, toppings, iceLevel, sugarLevel, size, temperature, quantity, unitPrice, plain, noIce],
   );
 
   return {
     toppings, iceLevel, sugarLevel, quantity, unitPrice, line,
-    size, temperature, temperatures, isHot,
+    size, temperature, temperatures, isHot, plain, noIce,
     toggleTopping, setIceLevel, setSugarLevel, setSize, setTemperature, changeQuantity,
     atToppingLimit: toppings.length >= options.maxToppings,
   };

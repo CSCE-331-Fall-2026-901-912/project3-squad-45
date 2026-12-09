@@ -249,4 +249,17 @@ export default {
   'Whisked matcha with steamed-style milk. Smooth and earthy.': 'Matcha batido con leche estilo vaporizado. Suave y terroso.',
   'Tea with fresh milk instead of creamer. Light and silky.': 'Té con leche fresca en lugar de crema. Ligero y sedoso.',
   'Seasonal pumpkin spice with cinnamon and cream.': 'Especias de calabaza de temporada con canela y crema.',
+
+  // Food, water, ice cream and order confirmation
+  Food: 'Comida',
+  'Crispy bites to pair with your drink.': 'Bocados crujientes para acompañar tu bebida.',
+  'Ice Cream': 'Helado',
+  'Popcorn Chicken': 'Pollo popcorn',
+  Water: 'Agua',
+  'Crispy, bite-sized chicken tossed in our house seasoning. The perfect boba sidekick.': 'Pollo crujiente en trocitos con nuestro condimento de la casa. El acompañante perfecto para el boba.',
+  'Cold, plain bottled water.': 'Agua embotellada, fría y natural.',
+  'Order placed': 'Pedido realizado',
+  'Order #{0}': 'Pedido n.º {0}',
+  'Total charged:': 'Total cobrado:',
+  'The order was sent to the kitchen.': 'El pedido se envió a la cocina.',
 };

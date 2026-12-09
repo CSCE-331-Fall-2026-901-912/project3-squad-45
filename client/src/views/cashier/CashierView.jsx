@@ -7,6 +7,7 @@ import { VENDOR_NAME } from '../../config/constants';
 import { useApi } from '../../hooks/useApi';
 import { useOrderCart } from '../../hooks/useOrderCart';
 import CustomizeDialog from './CustomizeDialog';
+import OrderConfirmation from './OrderConfirmation';
 import OrderTicket from './OrderTicket';
 import ProductGrid from './ProductGrid';
 import './cashier.css';
@@ -25,6 +26,7 @@ export default function CashierView() {
   const [selected, setSelected] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [confirmation, setConfirmation] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -40,8 +42,12 @@ export default function CashierView() {
     setSubmitting(true);
     setError(null);
     try {
+      const summary = {
+        lines: cart.lines.map((line) => ({ lineId: line.lineId, name: line.name, quantity: line.quantity })),
+        total: cart.payable,
+      };
       const { orderId } = await cart.checkout({ employeeId: Number(cashierId) });
-      setNotice(`Order #${orderId} sent to the kitchen.`);
+      setConfirmation({ orderId, ...summary });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -68,6 +74,9 @@ export default function CashierView() {
       <OrderTicket cart={cart} sugarLevels={options.data.sugarLevels} submitting={submitting}
                    notice={notice} error={error} onSubmit={handleSubmit}
                    onEdit={(line) => setSelected({ product: menu.data.find((item) => item.productId === line.productId), line })} />
+      {confirmation && (
+        <OrderConfirmation confirmation={confirmation} onClose={() => setConfirmation(null)} />
+      )}
       {selected && (
         <CustomizeDialog product={selected.product} options={options.data} initial={selected.line}
                          onCancel={() => setSelected(null)}
